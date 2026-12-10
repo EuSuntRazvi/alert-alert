@@ -3,41 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Warning</title>
+    <title>SECURITY ALERT</title>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: #000000;
-            margin: 0;
             height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        h1 {
-            color: #ff0000;
-            font-size: 5vw;
+            display: grid;
+            place-items: center;
             text-align: center;
-            padding: 20px;
-            text-transform: uppercase;
-            text-shadow: 0 0 20px #ff0000;
-            /* Am scăzut timpul de la 0.8s la 0.3s pentru un flash mai rapid */
-            animation: blink 0.3s infinite alternate;
+            padding: 24px;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+            user-select: none;
+            animation: strobe 0.4s infinite linear;
         }
-
-        @keyframes blink {
-            0% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-            }
+        @keyframes strobe {
+            0%, 100% { background-color: #000000; }
+            50% { background-color: #dd0000; }
+        }
+        .icon { font-size: clamp(4rem, 14vw, 6.5rem); line-height: 1; margin-bottom: 16px; }
+        h1 {
+            font-size: clamp(2.2rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            max-width: 960px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+        }
+        #t {
+            margin-top: 24px;
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            opacity: 0.9;
         }
     </style>
 </head>
 <body>
-    <h1>DO NOT TRUST RANDOM QR CODES FROM STRANGERS</h1>
+    <div>
+        <div class="icon">⚠️</div>
+        <h1>DON'T ACCESS QR CODES FROM STRANGERS</h1>
+        <p id="t">TAP FOR SOUND</p>
+    </div>
+    <script>
+        let c, o, h = 1;
+        function startSiren() {
+            try {
+                if (!c) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    c = new AC();
+                    o = c.createOscillator();
+                    o.type = 'sawtooth';
+                    o.connect(c.destination);
+                    o.start();
+                    setInterval(() => {
+                        if (o && c.state === 'running') {
+                            o.frequency.setValueAtTime((h = !h) ? 950 : 650, c.currentTime);
+                        }
+                    }, 300);
+                }
+                c.resume().then(() => {
+                    if (c.state === 'running') document.getElementById('t').style.display = 'none';
+                });
+            } catch (e) {}
+        }
+        window.addEventListener('load', startSiren);
+        document.addEventListener('click', startSiren);
+        document.addEventListener('touchstart', startSiren);
+    </script>
 </body>
 </html>
