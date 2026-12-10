@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Warning</title>
+    <style>
+        body {
+            background-color: #000000;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        h1 {
+            color: #ff0000;
+            font-size: 5vw;
+            text-align: center;
+            padding: 20px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px #ff0000;
+            /* Am scăzut timpul de la 0.8s la 0.3s pentru un flash mai rapid */
+            animation: blink 0.3s infinite alternate;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>DO NOT TRUST RANDOM QR CODES FROM STRANGERS</h1>
+</body>
+</html>
